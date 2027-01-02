@@ -1,18 +1,4 @@
-{% embed '@Theme/_table.html.twig' with {heading: 'referrals.invited'} %}
-    {% block above %}
-        <div class="stats">
-            <div class="stat-card">
-                <span class="stat-value">{{ table.total }}</span>
-                <span class="stat-label">{{ 'referrals.count'|trans }}</span>
-            </div>
-            {% for sum in earned %}
-                <div class="stat-card">
-                    <span class="stat-value">{{ sum|trans }}</span>
-                    <span class="stat-label">{{ 'referrals.earned'|trans }}</span>
-                </div>
-            {% endfor %}
-        </div>
-    {% endblock %}
+{% embed '@Theme/_table.html.twig' %}
     {% block row %}
         {% set sums = brought|map(sums => sums[row.id] ?? null)|filter(sum => sum) %}
         <tr>

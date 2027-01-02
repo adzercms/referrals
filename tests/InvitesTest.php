@@ -72,6 +72,7 @@ final class InvitesTest extends SchemaTestCase
         self::assertSame(['1', 'Two mugs'], [self::tile($page, self::phrase('referrals.count')), self::tile($page, self::phrase('referrals.earned'))]);
         self::assertSame(['Вера', 'A mug'], [$page->filter('#rows tbody td:first-child')->text(), $page->filter('#rows tbody td:last-child')->text()]);
         self::assertStringNotContainsString(self::FRIEND, $page->filter('#rows')->html());
+        self::assertSame('1', self::tile($this->arrive(self::PAGE.'?q=nobody'), self::phrase('referrals.count')), 'the search leaves the count of the invited alone');
 
         $this->admin();
         self::assertCount(1, $this->arrive('/admin/users/'.$friend->getId())->filter('.info-value a[href$="/admin/users/'.$this->anna->getId().'"]'));
@@ -110,13 +111,15 @@ final class InvitesTest extends SchemaTestCase
             self::assertCount(200 === $status ? 1 : 0, $this->arrive('/profile')->filter('a.nav-item[href="'.self::PAGE.'"]'));
             $page = $this->client->request('GET', self::PAGE);
             self::assertResponseStatusCodeSame($status);
-            self::assertSame(200 === $status ? ['A mug for a friend'] : [], $page->filter('.section p.muted')->extract(['_text']));
+            self::assertSame(200 === $status ? ['A mug for a friend'] : [], $page->filter('.page-lead')->extract(['_text']));
         }
     }
 
     private function link(User $user): string
     {
-        return $this->visit($user)->filter('textarea.onboard')->text();
+        $page = $this->visit($user);
+
+        return (string) $page->filter((string) $page->filter('[data-copy]')->attr('data-copy'))->attr('value');
     }
 
     private function visit(User $user): Crawler

@@ -3,15 +3,25 @@
 {% block title %}{{ 'referrals.title'|trans }}{% endblock %}
 
 {% block page %}
-<div class="section">
-    <div class="section-head">
-        <h3>{{ 'referrals.link'|trans }}</h3>
-        <div class="card-actions">
-            {% include '@Theme/_copy.html.twig' with {target: '.onboard', label: 'referrals.copy'|trans} only %}
-        </div>
+<div class="stats">
+    <div class="stat-card">
+        <span class="stat-value">{{ invited }}</span>
+        <span class="stat-label">{{ 'referrals.count'|trans }}</span>
     </div>
-    {% for term in terms %}<p class="muted">{{ term|trans }}</p>{% endfor %}
-    <textarea class="onboard" rows="2" readonly aria-label="{{ 'referrals.link'|trans }}">{{ link }}</textarea>
+    {% for sum in earned %}
+        <div class="stat-card">
+            <span class="stat-value">{{ sum|trans }}</span>
+            <span class="stat-label">{{ 'referrals.earned'|trans }}</span>
+        </div>
+    {% endfor %}
+</div>
+
+{% for term in terms %}<p class="page-lead">{{ term|trans }}</p>{% endfor %}
+<div class="credential">
+    <span class="credential-row">
+        <input type="text" id="invite-link" value="{{ link }}" aria-label="{{ 'referrals.link'|trans }}" readonly>
+        {% include '@Theme/_copy.html.twig' with {target: '#invite-link'} only %}
+    </span>
 </div>
 
 {% include '@Referrals/cabinet/_invited.html.twig' %}

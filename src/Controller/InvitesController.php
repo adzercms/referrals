@@ -40,6 +40,7 @@ final class InvitesController extends AbstractController
 
         return $this->render($request->headers->has('HX-Request') ? '@Referrals/cabinet/_invited.html.twig' : '@Referrals/cabinet/invites.html.twig', [
             'link' => $invites->link($user),
+            'invited' => $invites->count($user),
             'table' => $table,
             'rows' => $rows,
         ] + $program->of($user, $rows));

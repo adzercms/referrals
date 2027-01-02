@@ -13,12 +13,6 @@
         <target>Signed up</target>
       </segment>
     </unit>
-    <unit id="referrals.copy">
-      <segment>
-        <source>referrals.copy</source>
-        <target>Copy the link</target>
-      </segment>
-    </unit>
     <unit id="referrals.count">
       <segment>
         <source>referrals.count</source>
@@ -29,12 +23,6 @@
       <segment>
         <source>referrals.earned</source>
         <target>Earned</target>
-      </segment>
-    </unit>
-    <unit id="referrals.invited">
-      <segment>
-        <source>referrals.invited</source>
-        <target>Invited users</target>
       </segment>
     </unit>
     <unit id="referrals.inviter">
